@@ -297,7 +297,7 @@ I worked on it in a private copy, so the code here starts at the finished versio
 
 <table>
   <tr><td><b>Code</b></td><td>About 30,000 lines: 19,900 for the app, 3,500 of SQL, 4,800 of tests and 1,700 of scripts</td></tr>
-  <tr><td><b>Database</b></td><td>20 tables, 24 access policies, 58 functions, 13 migrations</td></tr>
+  <tr><td><b>Database</b></td><td>20 tables, 24 access policies, 62 functions, 13 migrations</td></tr>
   <tr><td><b>Tests</b></td><td>216 automated tests in 27 files, plus 75 checks in the browser</td></tr>
 </table>
 

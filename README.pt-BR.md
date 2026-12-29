@@ -297,7 +297,7 @@ Trabalhei numa cópia privada, então o código aqui já começa na versão pron
 
 <table>
   <tr><td><b>Código</b></td><td>Cerca de 30 mil linhas: 19,9 mil do app, 3,5 mil de SQL, 4,8 mil de testes e 1,7 mil de scripts</td></tr>
-  <tr><td><b>Banco</b></td><td>20 tabelas, 24 regras de acesso, 58 funções, 13 migrações</td></tr>
+  <tr><td><b>Banco</b></td><td>20 tabelas, 24 regras de acesso, 62 funções, 13 migrações</td></tr>
   <tr><td><b>Testes</b></td><td>216 testes automáticos em 27 arquivos, mais 75 verificações no navegador</td></tr>
 </table>
 
