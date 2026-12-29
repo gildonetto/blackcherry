@@ -39,7 +39,7 @@ perform 1 from public.product_variants
     for update;
 ```
 
-Essa é a trava, tirada de [`insert_sale`](supabase/migrations/20261129000004_vendas_trocas.sql#L165). A ordem fixa evita que duas vendas com as mesmas peças fiquem esperando uma pela outra para sempre.
+Essa é a trava, tirada de [`insert_sale`](supabase/migrations/20261129000004_vendas_trocas.sql#L165). A ordem fixa evita um deadlock, em que duas vendas com as mesmas peças ficariam uma esperando a outra.
 
 ## Conteúdo
 
@@ -188,7 +188,7 @@ O dinheiro é guardado em centavos inteiros. Uma devolução feita às 22h30 con
 | [`supabase/migrations`](supabase/migrations)                      | O banco: tabelas, regras de acesso e as funções que vendem, trocam e fazem os relatórios |
 | [`src/shared`](src/shared)                                        | Regras que não precisam de tela: dinheiro, código de barras, exportação, validação       |
 | [`src/renderer/src`](src/renderer/src)                            | O app em React: páginas, componentes, fotos e a venda em andamento                       |
-| [`supabase/functions`](supabase/functions/criar-usuaria/index.ts) | A única função que roda num servidor. Ela cria o login de uma vendedora                  |
+| [`supabase/functions`](supabase/functions/criar-usuaria/index.ts) | A única Edge Function do Supabase. Ela cria o login de uma vendedora                     |
 | [`scripts`](scripts)                                              | A demonstração, os testes de tela e os scripts que importam e restauram dados            |
 | [`tests`](tests)                                                  | As regras e as migrações reais, testadas num PostgreSQL embutido                         |
 

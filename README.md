@@ -39,7 +39,7 @@ perform 1 from public.product_variants
     for update;
 ```
 
-That is the lock, taken from [`insert_sale`](supabase/migrations/20261129000004_vendas_trocas.sql#L165). The fixed order keeps two sales with the same pieces from waiting for each other forever.
+That is the lock, taken from [`insert_sale`](supabase/migrations/20261129000004_vendas_trocas.sql#L165). The fixed order avoids a deadlock, in which two sales with the same pieces would each wait for the other.
 
 ## Contents
 
@@ -188,7 +188,7 @@ Money is stored in whole cents. A return made at 10:30 p.m. counts on that same 
 | [`supabase/migrations`](supabase/migrations)                      | The database: tables, access policies and the functions that sell, exchange and report |
 | [`src/shared`](src/shared)                                        | Rules that don't need a screen: money, barcodes, exports, validation                   |
 | [`src/renderer/src`](src/renderer/src)                            | The React app: pages, components, photos and the unfinished sale                       |
-| [`supabase/functions`](supabase/functions/criar-usuaria/index.ts) | The one function that runs on a server. It creates a salesperson's login               |
+| [`supabase/functions`](supabase/functions/criar-usuaria/index.ts) | The only Supabase Edge Function. It creates a salesperson's login                      |
 | [`scripts`](scripts)                                              | The demo, the screen tests, and the scripts that import and restore data               |
 | [`tests`](tests)                                                  | The rules and the real migrations, tested on an embedded PostgreSQL                    |
 
