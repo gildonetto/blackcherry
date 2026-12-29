@@ -1,0 +1,350 @@
+/* ───────────────────────── Inventário ───────────────────────── */
+
+/* Barra de busca e filtros */
+.inv-toolbar {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) repeat(3, minmax(150px, 200px));
+  gap: var(--s3);
+  align-items: end;
+}
+@media (max-width: 1179px) {
+  .inv-toolbar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .inv-search {
+    grid-column: 1 / -1;
+  }
+}
+.inv-search {
+  position: relative;
+  display: block;
+}
+.inv-search .input {
+  padding-left: 44px;
+  padding-right: 44px;
+  font-size: var(--fs-md);
+}
+/* Esconde o "x" nativo do campo de busca: usamos o nosso, maior. */
+.inv-search .input::-webkit-search-cancel-button {
+  display: none;
+}
+.inv-search__icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-2);
+  pointer-events: none;
+}
+.inv-search__clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  color: var(--text-2);
+}
+.inv-search__clear:hover {
+  color: var(--text);
+  background: var(--sunken);
+}
+.inv-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.inv-filter > span {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* Situação (com contagem) + forma de exibir */
+.inv-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s4);
+  flex-wrap: wrap;
+  margin-top: var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+.inv-status {
+  display: flex;
+  flex-wrap: wrap;
+}
+.inv-status__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 44px;
+  padding: 0 var(--s3);
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.inv-status__btn:hover {
+  color: var(--text);
+}
+.inv-status__btn.is-on {
+  color: var(--text);
+  border-bottom-color: var(--cherry);
+}
+.inv-status__count {
+  min-width: 22px;
+  padding: 1px 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: var(--sunken);
+  color: var(--text-2);
+}
+.inv-status__btn.is-on .inv-status__count {
+  background: var(--ink);
+  color: var(--text-on-dark);
+}
+.inv-view {
+  display: flex;
+  border: 1px solid var(--line-strong);
+  margin-bottom: var(--s2);
+}
+.inv-view button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 var(--s3);
+  border: none;
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.inv-view button + button {
+  border-left: 1px solid var(--line-strong);
+}
+.inv-view button.is-on {
+  background: var(--ink);
+  color: var(--text-on-dark);
+}
+
+.inv-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  margin: var(--s4) 0 var(--s5);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.inv-summary strong {
+  color: var(--text);
+}
+.inv-summary__clear {
+  margin-left: var(--s3);
+  font-size: var(--fs-sm);
+}
+
+/* Selos: situação + "Parada" */
+.inv-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.badge--parada {
+  color: var(--text-2);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.badge--parada::before {
+  width: 7px;
+  height: 7px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  border-radius: 50%;
+}
+
+/* Catálogo: foto em destaque, texto direto sobre o fundo, sem caixas */
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: var(--s6) var(--s5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.catalog__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+.catalog__img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-bottom: var(--s2);
+  background: var(--sunken);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  transition: opacity var(--t-fast) var(--ease);
+}
+.catalog__img--empty {
+  color: var(--line-strong);
+}
+.catalog__item.is-out .catalog__img {
+  opacity: 0.55;
+}
+.catalog__item:hover .catalog__name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.catalog__item:focus-visible {
+  outline: 2px solid var(--cherry);
+  outline-offset: 4px;
+}
+.catalog__name {
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.catalog__meta {
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.catalog__price {
+  margin-top: 2px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.catalog__stock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+/* Tabela */
+.inv-table tbody tr {
+  cursor: pointer;
+}
+.inv-table tbody tr:hover td {
+  background: var(--surface);
+}
+.inv-table__thumb {
+  width: 48px;
+  padding-right: 0 !important;
+}
+.inv-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--sunken);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  color: var(--line-strong);
+}
+.inv-thumb svg {
+  width: 20px;
+  height: 20px;
+}
+.inv-table td:nth-child(2) {
+  min-width: 200px;
+}
+.inv-table__name {
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+.inv-table__name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Janela estreita: abas mais compactas; a tabela esconde categoria e tamanhos
+   (continuam disponíveis nos filtros acima). */
+@media (max-width: 1179px) {
+  .inv-status__btn {
+    padding: 0 var(--s2);
+    gap: 6px;
+  }
+  .inv-table th:nth-child(3),
+  .inv-table td:nth-child(3),
+  .inv-table th:nth-child(5),
+  .inv-table td:nth-child(5) {
+    display: none;
+  }
+}
+
+/* ───────────────────────── Celular ───────────────────────── */
+@media (max-width: 760px) {
+  .inv-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inv-toolbar > :last-child {
+    grid-column: 1 / -1;
+  }
+  /* Duas peças por linha: dá para ver mais do estoque sem rolar tanto. */
+  .catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s5) var(--s3);
+  }
+  /* Tabela: peça, estoque e situação (cores e preço estão no catálogo e na ficha). */
+  .inv-table th:nth-child(4),
+  .inv-table td:nth-child(4),
+  .inv-table th:nth-child(7),
+  .inv-table td:nth-child(7) {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .inv-table .inv-table__thumb {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .inv-table td:nth-child(2) {
+    min-width: 0;
+  }
+  .inv-table th:first-child + th,
+  .inv-table td:nth-child(2) {
+    padding-left: 0;
+  }
+}
+
+/* "Preto M: acabou · Rosa P: 1" embaixo do selo de estoque baixo */
+.inv-low {
+  display: block;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--text-2);
+}
+td .inv-low {
+  margin-top: 4px;
+}

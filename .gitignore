@@ -1,0 +1,14 @@
+node_modules
+dist
+out
+.DS_Store
+.eslintcache
+*.log*
+
+# Chaves do Supabase (nunca no Git)
+.env
+.env.*
+!.env.example
+
+# Capturas de tela do roteiro de testes
+capturas

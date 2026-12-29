@@ -1,0 +1,302 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  height: 100%;
+}
+
+/* ───────────────────────── Menu lateral ───────────────────────── */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--ink);
+  color: var(--text-on-dark-2);
+}
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s6) var(--s5) var(--s5);
+  color: var(--text-on-dark);
+}
+.sidebar__cta {
+  padding: 0 var(--s4) var(--s5);
+}
+.sidebar__cta .btn {
+  height: 48px;
+}
+.sidebar__nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--ink-2);
+}
+.sidebar__group-label {
+  padding: var(--s4) var(--s5) var(--s2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a817c;
+}
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  height: 44px;
+  padding: 0 var(--s5);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-on-dark-2);
+  text-decoration: none;
+  transition:
+    color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease);
+}
+.nav-link:hover {
+  color: var(--text-on-dark);
+  background: var(--ink-2);
+}
+.nav-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  background: var(--cherry);
+  transform: scaleY(0);
+  transition: transform var(--t) var(--ease);
+}
+.nav-link.active {
+  color: var(--text-on-dark);
+  background: var(--ink-2);
+  font-weight: 600;
+}
+.nav-link.active::before {
+  transform: scaleY(1);
+}
+.nav-link:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--cherry);
+}
+.sidebar__footer {
+  padding: var(--s4) var(--s5) var(--s5);
+  border-top: 1px solid var(--ink-2);
+}
+
+/* ───────────────────────── Conteúdo ───────────────────────── */
+.content {
+  min-width: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+.content > .page {
+  animation: page-in var(--t) var(--ease);
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* ───────────────────────── Login ───────────────────────── */
+.login {
+  display: grid;
+  grid-template-columns: minmax(320px, 40%) 1fr;
+  min-height: 100vh;
+}
+.login__brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--s7);
+  background: var(--ink);
+  color: var(--text-on-dark);
+}
+.login__tagline {
+  font-size: var(--fs-lg);
+  color: var(--text-on-dark-2);
+  border-left: 3px solid var(--cherry);
+  padding-left: var(--s3);
+}
+.login__main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s7);
+}
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  width: min(400px, 100%);
+}
+.login__title {
+  font-size: var(--fs-2xl);
+}
+.login__text,
+.login__help {
+  color: var(--text-2);
+}
+.login__help {
+  font-size: var(--fs-sm);
+}
+.login__error {
+  display: flex;
+  gap: var(--s2);
+  align-items: flex-start;
+  padding: var(--s3);
+  background: var(--bad-tint);
+  color: var(--bad);
+  font-weight: 600;
+}
+.login__error svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Quem está usando, no rodapé do menu */
+/* Nome inteiro na primeira linha (quebra se for comprido); papel e "Sair" embaixo. */
+.sidebar__user {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--s2);
+  row-gap: 2px;
+  padding: var(--s3) 0 0;
+  margin-top: var(--s2);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sidebar__user-name {
+  grid-column: 1 / -1;
+  overflow-wrap: break-word; /* só quebra no meio se a palavra não couber de jeito nenhum */
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-on-dark);
+}
+.sidebar__user-role {
+  font-size: var(--fs-xs);
+  color: var(--text-on-dark-2);
+}
+.sidebar__logout {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 6px var(--s2);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: none;
+  color: var(--text-on-dark);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.sidebar__logout:hover {
+  border-color: var(--text-on-dark);
+}
+
+/* ───────────────────────── Celular (PWA) ─────────────────────────
+   O menu lateral vira uma barra no topo, com os itens rolando de lado. */
+@media (max-width: 760px) {
+  .login {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .login__brand {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--s5);
+  }
+  .login__tagline {
+    margin: 0;
+  }
+  .login__main {
+    align-items: flex-start;
+    padding: var(--s6) var(--s5);
+  }
+
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: env(safe-area-inset-top);
+  }
+  .sidebar__brand {
+    padding: var(--s3) var(--s3) var(--s3) var(--s4);
+  }
+  .sidebar__cta {
+    padding: var(--s2) 0;
+  }
+  .sidebar__cta .btn {
+    height: 40px;
+  }
+  /* Topo no celular: marca · Vender · engrenagem · Sair, numa linha só. */
+  .sidebar__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--s1);
+    margin-left: auto;
+    padding: var(--s2) var(--s3) var(--s2) 0;
+    border: 0;
+  }
+  .sidebar__footer > .nav-link {
+    margin: 0 !important;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .sidebar__footer > .nav-link::before {
+    display: none;
+  }
+  .nav-link__label,
+  .sidebar__user-name,
+  .sidebar__user-role {
+    display: none;
+  }
+  .sidebar__user {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sidebar__nav {
+    order: 3;
+    flex: 1 0 100%;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0;
+    scrollbar-width: none;
+  }
+  .sidebar__nav > div {
+    display: flex;
+  }
+  .sidebar__group-label {
+    display: none;
+  }
+  .sidebar__nav .nav-link {
+    padding: 0 var(--s4);
+    white-space: nowrap;
+  }
+  .page {
+    padding: var(--s5) var(--s4) var(--s7);
+  }
+}
+
+.cta-short {
+  display: none;
+}
+@media (max-width: 479px) {
+  .cta-long {
+    display: none;
+  }
+  .cta-short {
+    display: inline;
+  }
+}

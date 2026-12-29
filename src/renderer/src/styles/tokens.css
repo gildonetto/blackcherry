@@ -1,0 +1,82 @@
+/*
+ * Black Cherry — tokens de design
+ * Linguagem do logo: geometria precisa, cantos vivos, preto e off-white.
+ * O cereja é reservado para ação e atenção — nunca decoração.
+ */
+:root {
+  /* Cores base */
+  --ink: #121012; /* preto da marca: menu, títulos */
+  --ink-2: #2a2528; /* superfícies escuras secundárias */
+  --paper: #f6f3ef; /* fundo off-white */
+  --surface: #ffffff; /* campos, tabelas, diálogos */
+  --sunken: #efeae4; /* áreas rebaixadas, linhas alternadas */
+
+  --cherry: #8b1a2b; /* ação principal, item ativo */
+  --wine: #5e1120; /* hover / pressionado */
+  --cherry-tint: #f4e6e7; /* seleção, destaque suave */
+
+  --line: #e2dcd5; /* divisórias */
+  --line-strong: #cfc6bd; /* bordas de campos */
+
+  --text: #121012;
+  --text-2: #5c5552; /* secundário (6.6:1 sobre paper) */
+  --text-3: #6f6763; /* apoio (5.0:1 sobre paper, 4.6:1 sobre sunken) */
+  --text-on-dark: #f6f3ef;
+  --text-on-dark-2: #b9b0aa;
+
+  /* Status — sempre acompanhados de texto */
+  --ok: #2f6b4a;
+  --ok-tint: #e5efe8;
+  --warn: #8f5a07;
+  --warn-tint: #f6ecd9;
+  --bad: #8b1a2b;
+  --bad-tint: #f4e6e7;
+  --muted: #6d6662;
+  --muted-tint: #ebe6e1;
+
+  /* Tipografia */
+  --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --fs-xs: 13px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 30px;
+  --fs-3xl: 40px;
+
+  /* Espaçamento (base 4) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  /* Forma e movimento */
+  --radius: 2px;
+  --control-h: 44px;
+  --control-h-sm: 36px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --t-fast: 120ms;
+  --t: 180ms;
+
+  --focus: 0 0 0 2px var(--paper), 0 0 0 4px var(--cherry);
+  --shadow-pop: 0 12px 32px rgba(18, 16, 18, 0.18), 0 2px 6px rgba(18, 16, 18, 0.08);
+
+  --sidebar-w: 240px;
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --sidebar-w: 208px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t: 0ms;
+  }
+}
